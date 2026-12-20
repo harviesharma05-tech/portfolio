@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harvi Sharma, frontend developer from Dehradun. Clean, mobile-friendly websites for small businesses starting at ₹1,099. HTML, CSS and JavaScript.">
+<meta property="og:title" content="Harvi Sharma — Frontend Developer">
+<meta property="og:description" content="Clean, modern, mobile-friendly websites for small businesses. Packages from ₹1,099.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
 <title>Harvi Sharma — Frontend Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +167,31 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
 .ch-form input{flex:1;border-radius:999px;padding:11px 16px;font-size:.92rem}
 .ch-form button{border:0;border-radius:999px;padding:0 18px;background:var(--violet);color:#fff;font-weight:700;cursor:pointer}
 .ch-form button:disabled,.ch-form input:disabled{opacity:.5;cursor:not-allowed}
+
+/* faq + trust + mobile polish */
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.trust span{font-size:.82rem;color:var(--paper);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.trust span::before{content:"✓ ";color:#3DDC84;font-weight:700}
+.faq{display:grid;gap:12px;max-width:780px}
+.faq details{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{cursor:pointer;font-family:var(--head);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--sky);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--dim);margin-top:10px;font-size:.95rem}
+.go.soon{color:var(--dim);font-weight:500}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav ul{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;padding-bottom:4px;white-space:nowrap}
+  section{padding:64px 0}
+}
+@media(hover:none){.hint{display:none}}
+.team-grid{grid-template-columns:repeat(auto-fit,minmax(260px,320px))}
+.tm{text-align:center}.tm .avatar{margin:0 auto 14px;display:block}
+.avatar.ini{display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:1.8rem;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;flex-shrink:0}
+.tm .ini{display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:1.8rem;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+.tm .role{color:var(--sky);font-weight:700;font-size:.9rem;margin-bottom:8px;transform:none}
+.tm .btn{display:inline-block}.tbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 </style>
 </head>
 <body>
@@ -175,9 +205,10 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#demos">Demos</a></li>
-      <li><a href="#work">Work</a></li>
       <li><a href="#process">Process</a></li>
+      <li><a href="#team">About us</a></li>
       <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#contact" class="hire">Hire me</a>
   </div>
@@ -187,15 +218,16 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
   <section class="hero">
     <div class="wrap">
       <div class="me">
-        <img class="avatar" src="photo.jpeg" alt="Harvi Sharma" width="92" height="92">
+        <div class="avatar ini" role="img" aria-label="Harvi Sharma">HS</div>
         <div><b>Harvi Sharma</b><span>Available for freelance work</span></div>
       </div>
       <h1>Clean, modern websites that <span class="grad">look great</span> on every device.</h1>
       <p>I’m a frontend developer from Dehradun specialising in HTML, CSS and JavaScript. Clean, modern, mobile-friendly designs, tailored to your needs.</p>
       <div class="cta">
         <a href="#contact" class="btn main">Get a free quote</a>
-        <a href="#work" class="btn">See my work</a>
+        <a href="#demos" class="btn">See demos</a>
       </div>
+      <div class="trust"><span>Reply within 24 hours</span><span>Source code included</span><span>Simple logo included</span><span>Mobile-first</span></div>
       <p class="hint">Move your mouse and scroll — the 3D shape reacts.</p>
     </div>
   </section>
@@ -246,19 +278,6 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     </div>
   </section>
 
-  <section id="work">
-    <div class="wrap">
-      <h2>Selected projects</h2>
-      <p class="sub">A mix of web apps, a playable game and a hand-gesture experiment. Click a card to see it.</p>
-      <div class="grid">
-        <a href="#" class="card tilt"><span class="ico">🤖</span><h3>ARIA chatbot</h3><p>Decision-tree FAQ assistant with no backend.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><span class="go">View project</span></a>
-        <a href="#" class="card tilt"><span class="ico">⌨️</span><h3>Live code editor</h3><p>HTML, CSS and JS panes with real-time preview.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><span class="go">View project</span></a>
-        <a href="arcade-game.html" class="card tilt"><span class="ico">🎮</span><h3>Star Dash arcade game</h3><p>A playable browser game with score, lives, rising difficulty and touch controls.</p><div class="tags"><span>Canvas</span><span>JS</span><span>Game loop</span></div><span class="go">Play now</span></a>
-        <a href="#" class="card tilt"><span class="ico">🌸</span><h3>Bloom — hand gesture</h3><p>Control a blooming visual with your hand gestures through the webcam, no mouse or keyboard needed.</p><div class="tags"><span>JavaScript</span><span>Webcam</span><span>Hand tracking</span></div><span class="go">View project</span></a>
-      </div>
-    </div>
-  </section>
-
   <section id="process" class="panel">
     <div class="wrap">
       <h2>How we work together</h2>
@@ -272,16 +291,42 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     </div>
   </section>
 
+  <section id="team">
+    <div class="wrap">
+      <h2>Who builds your website</h2>
+      <p class="sub">Harvi and Ananya both study at Graphic Era (Deemed to be University), Dehradun, and work together to build your website.</p>
+      <div class="grid team-grid">
+        <div class="card tilt tm"><div class="avatar ini" role="img" aria-label="Harvi Sharma">HS</div><h3>Harvi Sharma</h3><p class="role">Frontend Developer</p><p>B.Tech CSE student. Builds the websites with HTML, CSS and JavaScript.</p><div class="tbtns"><a class="btn" href="#contact" data-wa role="button">WhatsApp Harvi</a><a class="btn" href="https://www.linkedin.com/in/harvie-sharma-83879038a" target="_blank" rel="noopener">LinkedIn</a></div></div>
+        <div class="card tilt tm"><div class="avatar ini">AT</div><h3>Ananya Tyagi</h3><p class="role">Working partner</p><p>M.Sc Microbiology student who works with Harvi and helps on website projects.</p><div class="tbtns"><a class="btn" href="#contact" data-wa-team role="button">WhatsApp Ananya</a><a class="btn" href="https://www.linkedin.com/in/ananya-tyagi-138190392" target="_blank" rel="noopener">LinkedIn</a></div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing">
     <div class="wrap">
       <h2>Packages</h2>
-      <p class="sub">Simple prices in ₹. All packages include source code and responsive layouts. Features depend on the package you pick.</p>
+      <p class="sub">Simple prices in ₹. All packages include source code, responsive layouts, a simple logo and 2 revision rounds. Features depend on the package you pick.</p>
       <div class="grid">
-        <div class="card tilt"><h3>🥈 Silver</h3><div class="price">₹999 <small>onwards</small></div><ul><li>Responsive single-page design</li><li>Source code included</li><li>Mobile-friendly layout</li><li>About 3 days delivery</li></ul></div>
-        <div class="card tilt pop"><h3>🥇 Gold</h3><div class="price">₹1,699 <small>onwards</small></div><ul><li>Responsive design, up to 2 pages</li><li>Source code included</li><li>Basic JavaScript functionality</li><li>About 5 days delivery</li></ul></div>
-        <div class="card tilt"><h3>💎 Platinum</h3><div class="price">₹2,499 <small>onwards</small></div><ul><li>Responsive design, up to 3 pages</li><li>Source code included</li><li>Basic JavaScript functionality</li><li>About 7 days delivery</li></ul></div>
+        <div class="card tilt"><h3>🥈 Silver</h3><div class="price">₹1,099 <small>onwards</small></div><ul><li>Responsive single-page design</li><li>Source code included</li><li>Mobile-friendly layout</li><li>Simple logo design included</li><li>About 3 days delivery</li></ul></div>
+        <div class="card tilt pop"><h3>🥇 Gold</h3><div class="price">₹1,799 <small>onwards</small></div><ul><li>Responsive design, up to 2 pages</li><li>Source code included</li><li>Basic JavaScript functionality</li><li>Simple logo design included</li><li>About 5 days delivery</li></ul></div>
+        <div class="card tilt"><h3>💎 Platinum</h3><div class="price">₹2,699 <small>onwards</small></div><ul><li>Responsive design, up to 3 pages</li><li>Source code included</li><li>Basic JavaScript functionality</li><li>Simple logo design included</li><li>About 7 days delivery</li></ul></div>
       </div>
       <p class="note">Please note: backend development, databases, payment integration, domain registration and paid hosting are not included unless agreed separately. Contact me before ordering so we can discuss your requirements and choose the right package.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="panel">
+    <div class="wrap">
+      <h2>Pricing, explained</h2>
+      <p class="sub">No surprises. Here is exactly how pricing and payment work.</p>
+      <div class="faq">
+        <details open><summary>What does “onwards” mean?</summary><p>It is the starting price for a standard site in that package. After you share your needs, I send a fixed final quote. Once you approve it, the price does not change unless you ask for extra work.</p></details>
+        <details><summary>What can change the price?</summary><p>Number of sections, extra features (forms, gallery, animations), whether your text and photos are ready, urgent delivery, and redesigning an existing site.</p></details>
+        <details><summary>How does payment work?</summary><p>50% advance before I start, and the remaining 50% after you approve the preview. Then I deliver the final files and source code.</p></details>
+        <details><summary>How many revisions do I get?</summary><p>2 revision rounds are included. Colour, text, spacing and image changes are revisions. New pages or features are add-ons.</p></details>
+        <details><summary>What are the add-ons?</summary><p>Extra page ₹350 · Contact form or WhatsApp button ₹250 · Image gallery ₹350 · Extra revision ₹250 · Small CSS bug fix ₹300–₹600 · Layout redesign ₹800–₹1,800 · Monthly small edits ₹499/month.</p></details>
+        <details><summary>Is a logo included?</summary><p>Yes. A simple logo design for your business is included with every package.</p></details>
+      </div>
     </div>
   </section>
 
@@ -293,7 +338,7 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
         <input id="n" placeholder="Your name" required aria-label="Your name">
         <input id="e" type="email" placeholder="Your email" required aria-label="Your email">
         <textarea id="m" placeholder="What do you want to build, and by when?" required aria-label="Message"></textarea>
-        <button class="btn main" type="submit">Send message</button>
+        <button class="btn main" type="submit">Send on WhatsApp</button>
       </form>
       <div class="links">
         <a class="btn" href="#contact" data-wa role="button">WhatsApp</a>
@@ -309,7 +354,7 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
 <button id="chat-fab" aria-label="Open chat with Harvi" aria-expanded="false">💬</button>
 <div id="chat" role="dialog" aria-label="Chat with Harvi">
   <div class="ch-head">
-    <div class="ch-av"><img src="photo.jpeg" alt="Harvi" width="38" height="38"></div>
+    <div class="ch-av">HS</div>
     <div><b>Harvi Sharma</b><small>Auto-reply assistant · usually instant</small></div>
     <button id="ch-lang" type="button" hidden>Language</button>
     <button id="ch-close" class="x" type="button" aria-label="Close chat">✕</button>
@@ -347,7 +392,7 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     ico.position.set(-6, 2.5, -2); scene.add(ico);
 
     var cubes = [];
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < (window.innerWidth < 760 ? 6 : 14); i++) {
       var s = 0.25 + Math.random() * 0.45;
       var c = new THREE.Mesh(
         new THREE.BoxGeometry(s, s, s),
@@ -359,7 +404,7 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     }
 
     var pg = new THREE.BufferGeometry(), pts = [];
-    for (var j = 0; j < 500; j++) pts.push((Math.random()-0.5)*30, (Math.random()-0.5)*20, (Math.random()-0.5)*20);
+    for (var j = 0; j < (window.innerWidth < 760 ? 200 : 500); j++) pts.push((Math.random()-0.5)*30, (Math.random()-0.5)*20, (Math.random()-0.5)*20);
     pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     var stars = new THREE.Points(pg, new THREE.PointsMaterial({color:0xA6A9CF, size:0.04}));
     scene.add(stars);
@@ -417,12 +462,11 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     });
   }
 
-  /* ---------- Contact form: opens the visitor's email app ---------- */
+  /* ---------- Contact form: opens WhatsApp with the message ready ---------- */
   document.getElementById('cform').addEventListener('submit', function(e){
     e.preventDefault();
     var n = document.getElementById('n').value, em = document.getElementById('e').value, m = document.getElementById('m').value;
-    var body = encodeURIComponent('Name: ' + n + '\nEmail: ' + em + '\n\n' + m);
-    window.location.href = 'mailto:your-email@example.com?subject=' + encodeURIComponent('Website enquiry from ' + n) + '&body=' + body;
+        window.open('https://wa.me/' + atob('OTE5OTUwNDEwMDU1') + '?text=' + encodeURIComponent('Hi Harvi, I am ' + n + ' (' + em + ').\n\n' + m), '_blank', 'noopener');
   });
 })();
 </script>
@@ -439,6 +483,12 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
     window.open('https://wa.me/' + atob(WA_ENC) + '?text=' + encodeURIComponent('Hi Harvi, I saw your portfolio and I want to build a website.'), '_blank', 'noopener');
   });
 
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-wa-team]');
+    if (!a) return;
+    e.preventDefault();
+    window.open('https://wa.me/' + atob('OTE5MDY4NTM4Mjgy') + '?text=' + encodeURIComponent('Hi Ananya, I saw the Harvi Sharma portfolio website and I want to get in touch.'), '_blank', 'noopener');
+  });
   var T = {
     en: {
       ph: 'Type your question…',
@@ -477,14 +527,14 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
       en: ['I’m Harvi Sharma, a frontend developer from Dehradun and a B.Tech CSE student. I build portfolios, landing pages and responsive websites.'],
       hi: ['मैं हर्वी शर्मा हूँ, देहरादून की फ्रंटएंड डेवलपर और B.Tech CSE की स्टूडेंट। मैं पोर्टफोलियो, लैंडिंग पेज और रेस्पॉन्सिव वेबसाइट बनाती हूँ।'] },
     { k: /landing|silver|single.?page|सिंगल/i,
-      en: ['My Silver package is a responsive single-page design. It starts at ₹999, usually takes about 3 days, and includes the source code. It’s perfect for a landing page or a simple personal portfolio.'],
-      hi: ['मेरा Silver पैकेज एक रेस्पॉन्सिव सिंगल-पेज डिज़ाइन है। यह ₹999 से शुरू होता है, आमतौर पर लगभग 3 दिन लगते हैं और सोर्स कोड भी मिलता है। लैंडिंग पेज या सिंपल पोर्टफोलियो के लिए यह बिल्कुल सही है।'] },
+      en: ['My Silver package is a responsive single-page design. It starts at ₹1,099, usually takes about 3 days, and includes the source code. It’s perfect for a landing page or a simple personal portfolio.'],
+      hi: ['मेरा Silver पैकेज एक रेस्पॉन्सिव सिंगल-पेज डिज़ाइन है। यह ₹1,099 से शुरू होता है, आमतौर पर लगभग 3 दिन लगते हैं और सोर्स कोड भी मिलता है। लैंडिंग पेज या सिंपल पोर्टफोलियो के लिए यह बिल्कुल सही है।'] },
     { k: /backend|database|payment (integration|gateway)|web ?app|बैकएंड|डेटाबेस|पेमेंट इंटीग्रेशन|वेब ऐप/i,
       en: ['I focus on the frontend, which means HTML, CSS and basic JavaScript. Backend development, databases and payment integration are not included in my packages, but if you need something like that we can discuss it separately.'],
       hi: ['मैं फ्रंटएंड पर काम करती हूँ, यानी HTML, CSS और बेसिक JavaScript। बैकएंड, डेटाबेस और पेमेंट इंटीग्रेशन मेरे पैकेज में शामिल नहीं हैं, लेकिन ज़रूरत हो तो हम अलग से बात कर सकते हैं।'] },
     { k: /price|cost|charge|\brate|\bfee\b|budget|kitne|kitna|pricing|package|gold|platinum|कीमत|रेट|पैसे|कितना|कितने रुपये|चार्ज|बजट|पैकेज/i,
-      en: ['My packages are Silver (single page) from ₹999, Gold (up to 2 pages) from ₹1,699 and Platinum (up to 3 pages) from ₹2,499. All include source code and responsive layouts. Tell me what you need and I’ll suggest the right one.'],
-      hi: ['मेरे पैकेज ये हैं: Silver (सिंगल पेज) ₹999 से, Gold (2 पेज तक) ₹1,699 से और Platinum (3 पेज तक) ₹2,499 से। सभी में सोर्स कोड और रेस्पॉन्सिव लेआउट शामिल हैं। बताइए आपको क्या चाहिए, मैं सही पैकेज सुझा दूँगी।'] },
+      en: ['My packages are Silver (single page) from ₹1,099, Gold (up to 2 pages) from ₹1,799 and Platinum (up to 3 pages) from ₹2,699. All include source code and responsive layouts. Tell me what you need and I’ll suggest the right one.'],
+      hi: ['मेरे पैकेज ये हैं: Silver (सिंगल पेज) ₹1,099 से, Gold (2 पेज तक) ₹1,799 से और Platinum (3 पेज तक) ₹2,699 से। सभी में सोर्स कोड और रेस्पॉन्सिव लेआउट शामिल हैं। बताइए आपको क्या चाहिए, मैं सही पैकेज सुझा दूँगी।'] },
     { k: /how long|how many days|deadline|delivery|\btime\b|kitne din|kab tak|कितने दिन|कब तक|समय|डिलीवरी|कितना टाइम/i,
       en: ['Silver takes about 3 days, Gold about 5 days and Platinum about 7 days. You’ll see progress along the way, so there are no surprises at the end.'],
       hi: ['Silver में लगभग 3 दिन, Gold में लगभग 5 दिन और Platinum में लगभग 7 दिन लगते हैं। आपको बीच-बीच में काम दिखाती रहूँगी, तो आखिर में कोई सरप्राइज़ नहीं होगा।'] },
@@ -495,8 +545,8 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
       en: ['I’m a frontend developer. I work with HTML, CSS and JavaScript to build clean, responsive, mobile-friendly websites, and I use Git and GitHub to manage my code.'],
       hi: ['मैं एक फ्रंटएंड डेवलपर हूँ। मैं HTML, CSS और JavaScript से साफ़-सुथरी, रेस्पॉन्सिव और मोबाइल-फ्रेंडली वेबसाइट बनाती हूँ, और कोड मैनेज करने के लिए Git और GitHub इस्तेमाल करती हूँ।'] },
     { k: /project|portfolio|sample|demo|game|my work|your work|work you|show me|प्रोजेक्ट|काम दिखा|सैंपल|गेम|दिखाइए/i,
-      en: ['Scroll to the Selected projects section above. I’ve built an ARIA chatbot, a live code editor, a playable arcade game called Star Dash and Bloom, a hand-gesture project you control with your webcam. I also have demo sites for a café and a coaching institute.'],
-      hi: ['ऊपर Selected projects सेक्शन देखिए। मैंने ARIA चैटबॉट, लाइव कोड एडिटर, Star Dash नाम का खेला जा सकने वाला आर्केड गेम और Bloom नाम का हैंड-जेस्चर प्रोजेक्ट बनाया है, जिसे आप वेबकैम से कंट्रोल करते हैं। कैफ़े और कोचिंग इंस्टिट्यूट के डेमो साइट भी हैं।'] },
+      en: ['Scroll to the Website demos section above. I’ve built two complete sample sites: Doon Brew Café with an interactive menu and WhatsApp ordering, and Summit Academy, a coaching institute site with courses, FAQ and a demo class booking form.'],
+      hi: ['ऊपर Website demos सेक्शन देखिए। मैंने दो पूरी सैंपल वेबसाइट बनाई हैं: Doon Brew Café (इंटरैक्टिव मेन्यू और WhatsApp ऑर्डर) और Summit Academy (कोचिंग इंस्टिट्यूट, कोर्स, FAQ और डेमो क्लास बुकिंग फॉर्म)।'] },
     { k: /contact|whatsapp|call|phone|number|reach|sampark|संपर्क|नंबर|कॉल|फोन|व्हाट्सएप/i,
       en: ['The fastest way is WhatsApp. Tap the button below and a chat with me will open. You can also use the form at the bottom of this page, or find me on GitHub and LinkedIn.'], wa: true,
       hi: ['सबसे तेज़ तरीका WhatsApp है। नीचे वाले बटन पर टैप कीजिए, मेरे साथ चैट खुल जाएगी। आप इस पेज के नीचे वाला फॉर्म भी भर सकते हैं, या मुझे GitHub और LinkedIn पर देख सकते हैं।'] },
@@ -516,8 +566,8 @@ h2{background:linear-gradient(90deg,#fff,#CBBFFF);-webkit-background-clip:text;b
       en: ['I’m a first-year B.Tech CSE student at Graphic Era in Dehradun. I build websites alongside my studies, which is why I keep my prices student-friendly and my communication quick.'],
       hi: ['मैं देहरादून में ग्राफिक एरा से B.Tech CSE के पहले साल का स्टूडेंट हूँ। मैं पढ़ाई के साथ वेबसाइट बनाती हूँ, इसीलिए मेरी कीमतें बजट-फ्रेंडली हैं और मैं जल्दी जवाब देती हूँ।'] },
     { k: /business|website|site|multi.?page|वेबसाइट|साइट|बिज़नेस|दुकान|कोचिंग|क्लिनिक/i,
-      en: ['For a business website I’d suggest Gold (up to 2 pages, from ₹1,699) or Platinum (up to 3 pages, from ₹2,499). Both are mobile-friendly and include the source code. What kind of business is it for?'],
-      hi: ['बिज़नेस वेबसाइट के लिए मैं Gold (2 पेज तक, ₹1,699 से) या Platinum (3 पेज तक, ₹2,499 से) सुझाऊँगी। दोनों मोबाइल-फ्रेंडली हैं और सोर्स कोड के साथ आते हैं। आपका बिज़नेस किस तरह का है?'] },
+      en: ['For a business website I’d suggest Gold (up to 2 pages, from ₹1,799) or Platinum (up to 3 pages, from ₹2,699). Both are mobile-friendly and include the source code. What kind of business is it for?'],
+      hi: ['बिज़नेस वेबसाइट के लिए मैं Gold (2 पेज तक, ₹1,799 से) या Platinum (3 पेज तक, ₹2,699 से) सुझाऊँगी। दोनों मोबाइल-फ्रेंडली हैं और सोर्स कोड के साथ आते हैं। आपका बिज़नेस किस तरह का है?'] },
     { k: /doubt|help|question|puch|सवाल|डाउट|मदद|पूछ/i,
       en: ['Of course, go ahead and ask. I’m listening. 🙂'],
       hi: ['ज़रूर, पूछिए। मैं सुन रही हूँ। 🙂'] }
